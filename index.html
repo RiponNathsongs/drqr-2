@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRQR – Daily Rider QR | Rider ID Search &amp; QR Generator</title>
+  <meta name="description" content="DRQR (Daily Rider QR) is a free online tool to search today’s rider IDs in Bangladesh and generate QR codes quickly. Search by full ID or last 3–4 characters.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Ripon Nath">
+  <link rel="canonical" href="https://riponnathsongs.github.io/daily-rider-qr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DRQR – Daily Rider QR">
+  <meta property="og:locale" content="en_BD">
+  <meta property="og:title" content="DRQR – Daily Rider QR | Rider ID Search & QR Code Generator">
+  <meta property="og:description" content="Search today's rider IDs and generate QR codes quickly.">
+  <meta property="og:url" content="https://riponnathsongs.github.io/daily-rider-qr/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DRQR – Daily Rider QR | Rider ID Search &amp; QR Generator">
+  <meta name="twitter:description" content="Search today’s rider IDs or generate a QR code online with this free tool.">
+  <meta name="theme-color" content="#0b1220">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "DRQR",
+        "alternateName": "Daily Rider QR",
+        "url": "https://riponnathsongs.github.io/daily-rider-qr/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Daily Rider ID & QR",
+        "url": "https://riponnathsongs.github.io/daily-rider-qr/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Find today's rider ID by searching the full ID or its last 3–4 characters, and generate a QR code for an ID.",
+        "browserRequirements": "Requires JavaScript",
+        "featureList": ["Search today’s IDs by full ID or last 3–4 characters", "Generate QR codes for IDs", "Bangladesh time zone support"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BDT"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon-public.svg?v=20261025-drqr1">
+  <link rel="shortcut icon" href="favicon-public.svg?v=20261025-drqr1">
+  <meta name="application-name" content="DRQR">
+  <link rel="stylesheet" href="style.css?v=20261026-adminbadge1">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RF9NTH2KFB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RF9NTH2KFB');
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">DR<span>QR</span></div>
+      <div class="tagline">Find your daily ID quickly</div>
+    </div>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to white mode">☀️ White Mode</button>
+      <div class="about-menu-wrap">
+        <button id="aboutMeBtn" class="about-trigger" type="button" aria-haspopup="true" aria-controls="aboutMeModal" aria-expanded="false">
+          <span aria-hidden="true">👤</span> About Me <span class="about-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="aboutMeModal" class="about-dropdown hidden" role="region" aria-labelledby="aboutMeName">
+          <section class="about-card">
+            <div class="about-glass-glow" aria-hidden="true"></div>
+            <div class="about-card-topline mac-window-bar"><span class="mac-window-controls"><button id="closeAboutMe" class="mac-dot mac-close" type="button" aria-label="Close About Me" data-window-action="close"></button><button class="mac-dot mac-minimize" type="button" aria-label="Minimize About Me" data-window-action="minimize"></button><button class="mac-dot mac-maximize" type="button" aria-label="Maximize About Me" data-window-action="maximize"></button></span><span class="mac-window-title">About Me</span><span class="about-status-dot"></span></div>
+            <div class="about-profile">
+              <img class="about-avatar" src="profile-photo.svg" alt="Ripon Nath profile photo" width="120" height="120">
+              <div class="about-heading">
+                <h2 id="aboutMeName">Ripon Nath</h2>
+                <p class="about-role">Web Developer &amp; Creator</p>
+                <span class="about-project">Daily Rider QR</span>
+              </div>
+            </div>
+            <p class="about-bio">আমি দরকারি ও সহজে ব্যবহারযোগ্য ডিজিটাল টুল তৈরি করতে ভালোবাসি। আমার লক্ষ্য হলো মানুষের দৈনন্দিন কাজ সহজ করতে সহায়ক ও ব্যবহারবান্ধব প্রযুক্তি তৈরি করা।</p>
+            <div class="about-details">
+              <div class="about-detail"><span class="about-detail-icon" aria-hidden="true">✉</span><span>Email</span><a href="mailto:riponnath798@gmail.com">riponnath798@gmail.com</a></div>
+              <div class="about-detail"><span class="about-detail-icon" aria-hidden="true">☎</span><span>Phone</span><a href="tel:+8801717636342">01717636342</a></div>
+              <div class="about-detail"><span class="about-detail-icon" aria-hidden="true">⌖</span><span>Location</span><strong>Bangladesh</strong></div>
+              <div class="about-detail"><span class="about-detail-icon" aria-hidden="true">◎</span><span>Website</span><a href="https://riponnathsongs.github.io/" target="_blank" rel="noopener noreferrer">Ripon Nath Website</a></div>
+            </div>
+            <div class="about-socials">
+              <a href="https://www.youtube.com/RiponnathSongs" target="_blank" rel="noopener noreferrer"><span class="social-symbol youtube-symbol" aria-hidden="true">▶</span><span>YouTube</span></a>
+              <a href="https://github.com/RiponNathsongs" target="_blank" rel="noopener noreferrer"><span class="social-symbol github-symbol" aria-hidden="true">⌘</span><span>GitHub</span></a>
+              <a href="mailto:riponnath798@gmail.com"><span class="social-symbol mail-symbol" aria-hidden="true">✉</span><span>Contact</span></a>
+            </div>
+            <div class="about-card-footer">Built with care by <strong>Ripon Nath</strong></div>
+          </section>
+        </div>
+      </div>
+      <div class="stats-menu-wrap">
+        <button id="statsBtn" class="about-trigger stats-trigger" type="button" aria-haspopup="true" aria-controls="statsDropdown" aria-expanded="false"><span aria-hidden="true">📊</span> Statistics <span class="about-chevron" aria-hidden="true">⌄</span></button>
+        <div id="statsDropdown" class="about-dropdown stats-dropdown hidden" role="region" aria-label="Lifetime statistics">
+          <section class="about-card stats-popup-card">
+            <div class="about-glass-glow" aria-hidden="true"></div>
+            <div class="about-card-topline mac-window-bar"><span class="mac-window-controls"><button class="mac-dot mac-close" type="button" aria-label="Close Statistics" data-window-action="close"></button><button class="mac-dot mac-minimize" type="button" aria-label="Minimize Statistics" data-window-action="minimize"></button><button class="mac-dot mac-maximize" type="button" aria-label="Maximize Statistics" data-window-action="maximize"></button></span><span class="mac-window-title">DRQR — Statistics</span><span class="about-status-dot"></span></div>
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-icon">▦</div><div class="stat-label">Total QR Submitted</div><div class="stat-number" id="totalSubmitted">—</div><div class="stat-note">IDs added through Admin</div></article>
+              <article class="stat-card"><div class="stat-icon">⌗</div><div class="stat-label">Total QR Generated</div><div class="stat-number" id="totalGenerated">—</div><div class="stat-note">Lifetime ID records stored</div></article>
+            </div>
+            <div class="about-card-footer">Live totals from stored DRQR ID records</div>
+          </section>
+        </div>
+      </div>
+      <div class="tools-menu-wrap">
+        <button id="toolsMenuBtn" class="about-trigger tools-menu-trigger" type="button" aria-haspopup="true" aria-controls="toolsDropdown" aria-expanded="false"><span aria-hidden="true">🧰</span> Tools <span class="about-chevron" aria-hidden="true">⌄</span></button>
+        <div id="toolsDropdown" class="about-dropdown tools-dropdown hidden" role="region" aria-label="DRQR tools menu">
+          <section class="about-card tools-menu-card">
+            <div class="about-glass-glow" aria-hidden="true"></div>
+            <div class="about-card-topline mac-window-bar"><span class="mac-window-controls"><button class="mac-dot mac-close" type="button" aria-label="Close Tools menu" data-window-action="close"></button><button class="mac-dot mac-minimize" type="button" aria-label="Minimize Tools menu" data-window-action="minimize"></button><button class="mac-dot mac-maximize" type="button" aria-label="Maximize Tools menu" data-window-action="maximize"></button></span><span class="mac-window-title">DRQR — Tools</span><span class="about-status-dot"></span></div>
+            <p class="tools-menu-subtitle">Choose a tool to open</p>
+            <nav class="tools-menu-list" aria-label="Available tools">
+              <a href="tools.html?tool=qr-scanner"><span class="tools-menu-icon">📷</span><span><strong>QR Scanner</strong><small>Scan a QR with your camera</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=custom-qr"><span class="tools-menu-icon">🔳</span><span><strong>Custom QR Maker</strong><small>Create and download QR codes</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=id-formatter"><span class="tools-menu-icon">🧹</span><span><strong>ID Formatter</strong><small>Clean and format ID lists</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=barcode-generator"><span class="tools-menu-icon">🏷️</span><span><strong>Barcode Generator</strong><small>Create a Code 128 barcode</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=fuel-calculator"><span class="tools-menu-icon">⛽</span><span><strong>Fuel Cost Calculator</strong><small>Estimate trip fuel expenses</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=income-calculator"><span class="tools-menu-icon">💵</span><span><strong>Rider Income Calculator</strong><small>Estimate net income</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=quick-notes"><span class="tools-menu-icon">📝</span><span><strong>Quick Notes</strong><small>Save notes in this browser</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="tools.html?tool=speed-test"><span class="tools-menu-icon">🌐</span><span><strong>Internet Speed Test</strong><small>Check estimated download speed</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="excel-font-fixer.html"><span class="tools-menu-icon">🔤</span><span><strong>Bangla Excel Font Fixer</strong><small>Repair broken Bangla cells in Excel</small></span><span class="tools-menu-arrow">↗</span></a>
+              <a href="mp3-converter.html"><span class="tools-menu-icon">🎵</span><span><strong>MP3 Converter</strong><small>Convert audio files to MP3</small></span><span class="tools-menu-arrow">↗</span></a>
+            </nav>
+            <a class="tools-menu-all" href="tools.html">Open all tools dashboard <span aria-hidden="true">→</span></a>
+          </section>
+        </div>
+      </div>
+      <a class="games-link" href="arcade.html">🎮 Games</a>
+      <a class="admin-link" href="admin.html">Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">TODAY • BANGLADESH TIME</div>
+      <h1>DRQR – Daily Rider ID Search &amp; QR Code Generator</h1>
+      <p>Find today’s rider ID in Bangladesh by entering the full ID or its last 3–4 characters. You can also generate a QR code for an ID online for free.</p>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" autocomplete="off"
+          placeholder="Example: CYV or DK061026JZ4CYV">
+        <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+      </div>
+
+      <div class="public-import">
+        <div>
+          <strong>Need a QR for a new ID?</strong>
+          <small>Anyone can generate a QR here. Publicly generated IDs are not assigned to a rider.</small>
+        </div>
+        <div class="public-import-row">
+          <input id="quickId" type="text" placeholder="Enter ID" autocomplete="off">
+          <button id="generateBtn" class="primary-btn" type="button">Generate QR</button>
+        </div>
+        <div id="qrCustomize" class="qr-customize hidden" aria-label="Customize QR code">
+          <section class="qr-option-card">
+            <div class="qr-option-heading"><span class="qr-step">01</span><div><h3>Choose a Color</h3><p>Default is classic black and white.</p></div></div>
+            <div class="qr-option-list" id="qrColorOptions" role="group" aria-label="QR color palettes">
+              <button type="button" class="qr-choice color-choice selected" data-color="default" aria-pressed="true"><span class="palette-swatch palette-default"><i></i></span><span>Normal</span></button>
+              <button type="button" class="qr-choice color-choice" data-color="ocean" aria-pressed="false"><span class="palette-swatch palette-ocean"><i></i></span><span>Ocean</span></button>
+              <button type="button" class="qr-choice color-choice" data-color="forest" aria-pressed="false"><span class="palette-swatch palette-forest"><i></i></span><span>Forest</span></button>
+              <button type="button" class="qr-choice color-choice" data-color="sunset" aria-pressed="false"><span class="palette-swatch palette-sunset"><i></i></span><span>Sunset</span></button>
+              <button type="button" class="qr-choice color-choice" data-color="violet" aria-pressed="false"><span class="palette-swatch palette-violet"><i></i></span><span>Violet</span></button>
+              <button type="button" class="qr-choice color-choice" data-color="ruby" aria-pressed="false"><span class="palette-swatch palette-ruby"><i></i></span><span>Ruby</span></button>
+            </div>
+          </section>
+          <section class="qr-option-card">
+            <div class="qr-option-heading"><span class="qr-step">02</span><div><h3>Choose a QR Style</h3><p>Choose the look of the QR modules.</p></div></div>
+            <div class="qr-option-list" id="qrStyleOptions" role="group" aria-label="QR styles">
+              <button type="button" class="qr-choice style-choice selected" data-style="square" aria-pressed="true"><span class="style-preview style-square">▦</span><span>Normal</span></button>
+              <button type="button" class="qr-choice style-choice" data-style="dots" aria-pressed="false"><span class="style-preview style-dots">⠿</span><span>Dots</span></button>
+              <button type="button" class="qr-choice style-choice" data-style="rounded" aria-pressed="false"><span class="style-preview style-rounded">▦</span><span>Rounded</span></button>
+              <button type="button" class="qr-choice style-choice" data-style="classy" aria-pressed="false"><span class="style-preview style-classy">▦</span><span>Classy</span></button>
+              <button type="button" class="qr-choice style-choice" data-style="classy-rounded" aria-pressed="false"><span class="style-preview style-classy-rounded">▦</span><span>Soft Classy</span></button>
+              <button type="button" class="qr-choice style-choice" data-style="extra-rounded" aria-pressed="false"><span class="style-preview style-extra-rounded">▦</span><span>Extra Round</span></button>
+            </div>
+            <div class="qr-customize-actions"><button id="createCustomQrBtn" class="primary-btn" type="button">Create QR Code</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Today's matching IDs</h2>
+        <span id="todayLabel" class="date-pill"></span>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+  
+    <section class="comments-section panel wide" aria-labelledby="comments-title">
+      <div class="panel-head"><div><h2 id="comments-title">Community Comments</h2><p class="comments-subtitle">Share feedback or ask a question. Comments appear after admin approval.</p></div><span id="commentsCount" class="date-pill">0 comments</span></div>
+      <form id="commentForm" class="comment-form">
+        <label for="commentName">Your name</label><input id="commentName" type="text" maxlength="40" minlength="2" autocomplete="name" required placeholder="Enter your name">
+        <label for="commentText">Comment</label><textarea id="commentText" maxlength="1000" minlength="2" rows="4" required placeholder="Write a helpful comment (max 1000 characters)"></textarea>
+        <div class="comment-form-bottom"><small id="commentStatus" role="status">Comments are reviewed before appearing publicly.</small><button id="submitComment" class="primary-btn" type="submit">Post Comment</button></div>
+      </form><div id="commentsList" class="comments-list"><div class="empty">Loading comments…</div></div>
+    </section>
+
+    <section class="seo-info" aria-labelledby="about-rider-qr">
+      <h2 id="about-rider-qr">Find Today’s Rider ID Online</h2>
+      <p>Daily Rider ID &amp; QR is a free online rider ID lookup and QR code generator. Search today’s available rider IDs using the complete ID or its last 3–4 characters. The daily list follows Bangladesh time (Asia/Dhaka).</p>
+      <h3>How to use Daily Rider ID &amp; QR</h3>
+      <ul>
+        <li>Enter a full rider ID or its last 3–4 characters in the search box.</li>
+        <li>Review today's matching IDs and the available rider details.</li>
+        <li>Use the QR code option when you need to view a code for an ID.</li>
+      </ul>
+      <p>For a newly entered ID, you can generate a QR code using the tool above. A QR generated publicly is not automatically assigned to a rider.</p>
+      <h3>Frequently asked questions</h3>
+      <h4>How do I find a rider ID?</h4>
+      <p>Enter the complete rider ID or its last 3–4 characters in the search box. Matching IDs for the current Bangladesh date will appear when available.</p>
+      <h4>Can I create a QR code for an ID?</h4>
+      <p>Yes. Enter an ID in the QR generator and select Generate QR. Generating a QR code does not assign that ID to a rider.</p>
+      <h4>Does the daily rider list use Bangladesh time?</h4>
+      <p>Yes. The daily view follows Bangladesh time (Asia/Dhaka), so the displayed date is based on Bangladesh local time.</p>
+      <h4>Is this rider ID and QR tool free?</h4>
+      <p>Yes. The public search and QR generation tools are free to use in a web browser.</p>
+    </section>
+  </main>
+
+
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">×</button>
+      <div id="modalQr" class="modal-qr"></div>
+      <div id="modalText" class="modal-text"></div>
+      <div class="qr-download-row"><button id="downloadCustomQr" class="primary-btn hidden" type="button">Download QR</button></div>
+      <div class="zoom-row">
+        <button id="zoomOut">−</button>
+        <button id="zoomIn">+</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (() => {
+      const panel = document.getElementById('aboutMeModal');
+      const openBtn = document.getElementById('aboutMeBtn');
+      const wrap = document.querySelector('.about-menu-wrap');
+      if (!panel || !openBtn || !wrap) return;
+      const closePanel = () => {
+        panel.classList.add('hidden');
+        panel.classList.remove('mac-maximized');
+        openBtn.setAttribute('aria-expanded', 'false');
+      };
+      openBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const shouldOpen = panel.classList.contains('hidden');
+        if (shouldOpen) {
+          panel.classList.remove('hidden');
+          panel.classList.remove('mac-maximized');
+          openBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closePanel();
+        }
+      });
+      panel.querySelectorAll('[data-window-action="close"], [data-window-action="minimize"]').forEach(control => {
+        control.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); closePanel(); });
+      });
+      panel.querySelectorAll('[data-window-action="maximize"]').forEach(control => {
+        control.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); panel.classList.toggle('mac-maximized'); });
+      });
+      panel.addEventListener('click', event => event.stopPropagation());
+      document.addEventListener('click', event => {
+        if (!wrap.contains(event.target)) closePanel();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closePanel();
+      });
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const panel = document.getElementById('statsDropdown');
+      const btn = document.getElementById('statsBtn');
+      const closeBtn = panel?.querySelector('[data-window-action="close"]');
+      const wrap = document.querySelector('.stats-menu-wrap');
+      if (!panel || !btn || !closeBtn || !wrap) return;
+      const closePanel = () => { panel.classList.add('hidden'); btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click', event => {
+        event.stopPropagation();
+        const open = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      closeBtn.addEventListener('click', closePanel);
+      panel.querySelectorAll('[data-window-action="minimize"]').forEach(control => control.addEventListener('click', closePanel));
+      panel.querySelectorAll('[data-window-action="maximize"]').forEach(control => control.addEventListener('click', () => panel.classList.toggle('mac-maximized')));
+      panel.addEventListener('click', event => event.stopPropagation());
+      document.addEventListener('click', event => { if (!wrap.contains(event.target)) closePanel(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closePanel(); });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const panel = document.getElementById('toolsDropdown');
+      const btn = document.getElementById('toolsMenuBtn');
+      const wrap = document.querySelector('.tools-menu-wrap');
+      if (!panel || !btn || !wrap) return;
+      const closePanel = () => {
+        panel.classList.add('hidden');
+        panel.classList.remove('mac-maximized');
+        btn.setAttribute('aria-expanded', 'false');
+      };
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const open = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      panel.querySelectorAll('[data-window-action="close"],[data-window-action="minimize"]').forEach(control => {
+        control.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); closePanel(); });
+      });
+      panel.querySelectorAll('[data-window-action="maximize"]').forEach(control => {
+        control.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); panel.classList.toggle('mac-maximized'); });
+      });
+      panel.addEventListener('click', event => event.stopPropagation());
+      document.addEventListener('click', event => { if (!wrap.contains(event.target)) closePanel(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closePanel(); });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  <script type="module" src="app.js?v=20261026-adminbadge1"></script>
+</body>
+</html>
