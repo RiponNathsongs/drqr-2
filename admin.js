@@ -14,9 +14,41 @@ function todayKey(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka
 function todayText(){return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"long",year:"numeric"}).format(new Date())}
 document.getElementById("adminDate").textContent=todayText();
 
-onAuthStateChanged(auth,user=>{
+const DEFAULT_RIDERS = [
+  "Ashraf Hosen",
+  "Rayhan Uddin",
+  "Md Mahinuzzaman",
+  "Abu Sufian",
+  "Yeahyea Ahmed",
+  "Ikbal Husen Rimel",
+  "Md.Amin Uddin",
+  "Imam Uddin",
+  "Anowar Husen",
+  "Maher Afruj Hemal",
+  "Junal Ahmed",
+  "TamIm Ikbal",
+  "Md Mahibur Rahman",
+  "Nishan Paul",
+  "Md Abul Kalam"
+];
+
+async function ensureDefaultRiders(){
+  const existing = await getDocs(collection(db,"riders"));
+  if(!existing.empty) return;
+  const batch = writeBatch(db);
+  DEFAULT_RIDERS.forEach((name,index)=>{
+    const id = "initial-" + String(index+1).padStart(2,"0");
+    batch.set(doc(db,"riders",id),{name,active:true,createdAt:Date.now()});
+  });
+  await batch.commit();
+}
+
+onAuthStateChanged(auth,async user=>{
   if(user && user.email===ADMIN_EMAIL){
-    loginView.classList.add("hidden"); dashboard.classList.remove("hidden"); loadRiders(); loadIds(); loadComments();
+    loginView.classList.add("hidden"); dashboard.classList.remove("hidden");
+    try { await ensureDefaultRiders(); }
+    catch(err) { console.error("Initial rider setup failed:",err); }
+    loadRiders(); loadIds(); loadComments();
   }else{
     dashboard.classList.add("hidden"); loginView.classList.remove("hidden");
   }
